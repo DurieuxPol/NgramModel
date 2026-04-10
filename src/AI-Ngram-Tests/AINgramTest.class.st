@@ -1,10 +1,11 @@
 Class {
-	#name : #AINgramTest,
-	#superclass : #TestCase,
-	#category : #'AI-Ngram-Tests'
+	#name : 'AINgramTest',
+	#superclass : 'TestCase',
+	#category : 'AI-Ngram-Tests',
+	#package : 'AI-Ngram-Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testAsArray [
 	| ngram expected actual |
 	ngram := #(1 2 3) asNgram.
@@ -13,24 +14,28 @@ AINgramTest >> testAsArray [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testEquality [
-	| firstNgram secondNgram |
-	firstNgram := #(lorem ipsum dolor) asNgram.
-	secondNgram :=  #(lorem ipsum dolor) asNgram.
-	
+
+	| firstNgram secondNgram thirdNgram |
+	firstNgram := #( lorem ipsum dolor ) asNgram.
+	secondNgram := #( lorem ipsum dolor ) asNgram.
+	thirdNgram := #( lorem ipsum amet ) asNgram.
+
+	self deny: firstNgram equals: 1.
 	self assert: firstNgram equals: secondNgram.
 	self assert: firstNgram hash equals: secondNgram hash.
+	self deny: firstNgram equals: thirdNgram
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testHistory [
 	| ngram |
 	ngram := #(lorem ipsum dolor) asNgram. 
 	self assert: ngram history equals: #(lorem ipsum) asNgram.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testInequalitySize [
 	| firstNgram secondNgram |
 	firstNgram := #(lorem ipsum) asNgram.
@@ -40,7 +45,7 @@ AINgramTest >> testInequalitySize [
 	self deny: firstNgram hash equals: secondNgram hash.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testInequalityValues [
 	| firstNgram secondNgram |
 	firstNgram := #(lorem dolor dolor) asNgram.
@@ -50,21 +55,21 @@ AINgramTest >> testInequalityValues [
 	self deny: firstNgram hash equals: secondNgram hash.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testLast [
 	| ngram |
 	ngram := #(lorem ipsum dolor) asNgram. 
 	self assert: ngram last equals: 'dolor'.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testOrder [
 	| ngram |
 	ngram := #(lorem ipsum dolor sit) asNgram. 
 	self assert: ngram order equals: 4.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testPrintOn [
 	| ngram stream expected actual |
 	
@@ -78,21 +83,21 @@ AINgramTest >> testPrintOn [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testWithElements [
 	| ngram |
 	ngram := AINgram withElements: #(1 2 3).
 	self assert: ngram order equals: 3.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testWithElementsEmptyArray [
 	| ngram |
 	ngram := AINgram withElements: #().
 	self assert: ngram order equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testWithHistoryLast [
 	| expected actual |
 	expected := #(1 2 3) asNgram.
@@ -100,7 +105,7 @@ AINgramTest >> testWithHistoryLast [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramTest >> testZerogram [
 	| ngram |
 	ngram := AINgram zerogram. 

@@ -1,16 +1,17 @@
 Class {
-	#name : #AINgramSequenceableCollectionTest,
-	#superclass : #TestCase,
-	#category : #'AI-Ngram-Tests'
+	#name : 'AINgramSequenceableCollectionTest',
+	#superclass : 'TestCase',
+	#category : 'AI-Ngram-Tests',
+	#package : 'AI-Ngram-Tests'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 AINgramSequenceableCollectionTest >> collection [
 
 	^ #( I do not like green eggs and ham )
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testAsNgram [
 	| ngram |
 	ngram := self collection asNgram.
@@ -19,7 +20,7 @@ AINgramSequenceableCollectionTest >> testAsNgram [
 	self assert: ngram last equals: 'ham'.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testBigrams [
 	| expected actual |
 	
@@ -36,7 +37,7 @@ AINgramSequenceableCollectionTest >> testBigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testBigramsPadWith [
 	| expected actual |
 	
@@ -55,7 +56,7 @@ AINgramSequenceableCollectionTest >> testBigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testBigramsWithDefaultPadding [
 	| expected actual |
 	
@@ -74,7 +75,7 @@ AINgramSequenceableCollectionTest >> testBigramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testNgrams [
 	| expected actual |
 	
@@ -90,7 +91,7 @@ AINgramSequenceableCollectionTest >> testNgrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testNgramsPadWith [
 	| expected actual |
 	
@@ -110,7 +111,7 @@ AINgramSequenceableCollectionTest >> testNgramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testNgramsWithDefaultPadding [
 	| expected actual |
 	
@@ -130,7 +131,7 @@ AINgramSequenceableCollectionTest >> testNgramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testPentagrams [
 	| expected actual |
 	
@@ -144,7 +145,7 @@ AINgramSequenceableCollectionTest >> testPentagrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testPentagramsPadWith [
 	| expected actual |
 	
@@ -166,7 +167,7 @@ AINgramSequenceableCollectionTest >> testPentagramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testPentagramsWithDefaultPadding [
 	| expected actual |
 	
@@ -188,7 +189,7 @@ AINgramSequenceableCollectionTest >> testPentagramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTetragrams [
 	| expected actual |
 	
@@ -203,7 +204,7 @@ AINgramSequenceableCollectionTest >> testTetragrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTetragramsPadWith [
 	| expected actual |
 	
@@ -224,7 +225,7 @@ AINgramSequenceableCollectionTest >> testTetragramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTetragramsWithDefaultPadding [
 	| expected actual |
 	
@@ -245,7 +246,7 @@ AINgramSequenceableCollectionTest >> testTetragramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTrigrams [
 	| expected actual |
 	
@@ -261,7 +262,7 @@ AINgramSequenceableCollectionTest >> testTrigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTrigramsPadWith [
 	| expected actual |
 	
@@ -281,7 +282,7 @@ AINgramSequenceableCollectionTest >> testTrigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testTrigramsWithDefaultPadding [
 	| expected actual |
 	
@@ -301,7 +302,7 @@ AINgramSequenceableCollectionTest >> testTrigramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testUnigrams [
 	| expected actual |
 	
@@ -319,7 +320,7 @@ AINgramSequenceableCollectionTest >> testUnigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testUnigramsPadWith [
 	| expected actual |
 	
@@ -337,7 +338,7 @@ AINgramSequenceableCollectionTest >> testUnigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramSequenceableCollectionTest >> testUnigramsWithDefaultPadding [
 	| expected actual |
 	

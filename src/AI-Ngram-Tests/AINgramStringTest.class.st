@@ -1,10 +1,11 @@
 Class {
-	#name : #AINgramStringTest,
-	#superclass : #TestCase,
-	#category : #'AI-Ngram-Tests'
+	#name : 'AINgramStringTest',
+	#superclass : 'TestCase',
+	#category : 'AI-Ngram-Tests',
+	#package : 'AI-Ngram-Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testAsNgram [
 	| str expected actual |
 	str := 'hello'.
@@ -13,7 +14,7 @@ AINgramStringTest >> testAsNgram [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testBigrams [
 	| expected actual |
 	
@@ -30,7 +31,7 @@ AINgramStringTest >> testBigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testBigramsPadWith [
 	| expected actual |
 	
@@ -49,7 +50,7 @@ AINgramStringTest >> testBigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testBigramsWithDefaultPadding [
 	| expected actual |
 	
@@ -68,7 +69,7 @@ AINgramStringTest >> testBigramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testNgrams [
 	| expected actual |
 	
@@ -84,7 +85,7 @@ AINgramStringTest >> testNgrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testNgramsPadWith [
 	| expected actual |
 	
@@ -104,7 +105,7 @@ AINgramStringTest >> testNgramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testNgramsWithDefaultPadding [
 	| expected actual |
 	
@@ -124,7 +125,7 @@ AINgramStringTest >> testNgramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testPentagrams [
 	| expected actual |
 	
@@ -138,7 +139,7 @@ AINgramStringTest >> testPentagrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testPentagramsPadWith [
 	| expected actual |
 	
@@ -160,7 +161,7 @@ AINgramStringTest >> testPentagramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testPentagramsWithDefaultPadding [
 	| expected actual |
 	
@@ -182,7 +183,7 @@ AINgramStringTest >> testPentagramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTetragrams [
 	| expected actual |
 	
@@ -197,7 +198,7 @@ AINgramStringTest >> testTetragrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTetragramsPadWith [
 	| expected actual |
 	
@@ -218,7 +219,7 @@ AINgramStringTest >> testTetragramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTetragramsWithDefaultPadding [
 	| expected actual |
 	
@@ -239,7 +240,7 @@ AINgramStringTest >> testTetragramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTrigrams [
 	| expected actual |
 	
@@ -255,7 +256,7 @@ AINgramStringTest >> testTrigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTrigramsPadWith [
 	| expected actual |
 	
@@ -275,7 +276,7 @@ AINgramStringTest >> testTrigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testTrigramsWithDefaultPadding [
 	| expected actual |
 	
@@ -295,7 +296,7 @@ AINgramStringTest >> testTrigramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testUnigrams [
 	| expected actual |
 	
@@ -313,7 +314,7 @@ AINgramStringTest >> testUnigrams [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testUnigramsPadWith [
 	| expected actual |
 	
@@ -331,7 +332,7 @@ AINgramStringTest >> testUnigramsPadWith [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramStringTest >> testUnigramsWithDefaultPadding [
 	| expected actual |
 	
@@ -349,7 +350,7 @@ AINgramStringTest >> testUnigramsWithDefaultPadding [
 	self assert: actual equals: expected.
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 AINgramStringTest >> text [
 
 	^ 'I do not like green eggs and ham'

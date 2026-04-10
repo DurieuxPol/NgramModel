@@ -1,27 +1,28 @@
 Class {
-	#name : #AINgramModelWithAddKSmoothingTest,
-	#superclass : #TestCase,
+	#name : 'AINgramModelWithAddKSmoothingTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'smoothing',
 		'k'
 	],
-	#category : #'AI-NgramModel-Tests'
+	#category : 'AI-NgramModel-Tests',
+	#package : 'AI-NgramModel-Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> setUp [ 
 	k := 2.
 	smoothing := AINgramAddKSmoothing withK: k.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testCanBeInitialized [
 	| model |
 	model := AINgramModel order: 2 withSmoothing: smoothing.
 	self assert: smoothing model equals: model
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testTrainedBigramModelIsProbabilityDistribution [
 	| text vocab model ngram sumOfProbabilities |
 	text := 'Lorem ipsum dolor sit amet'.
@@ -38,7 +39,7 @@ AINgramModelWithAddKSmoothingTest >> testTrainedBigramModelIsProbabilityDistribu
 		self assert: sumOfProbabilities closeTo: 1 ].
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testTrainedModelCounts [
 	| model text ngram1 ngram2 ngram3 ngram4 ngram5 |
 	model := AINgramModel order: 2 withSmoothing: smoothing.
@@ -59,7 +60,7 @@ AINgramModelWithAddKSmoothingTest >> testTrainedModelCounts [
 	self assert: (model countOfNgram: ngram5) equals: 1.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testTrainedModelProbabilitiesOfNgrams [
 	| model text vocab ngram1 ngram2 ngram3 ngram4 ngram5 |
 	model := AINgramModel order: 2 withSmoothing: smoothing.
@@ -82,7 +83,7 @@ AINgramModelWithAddKSmoothingTest >> testTrainedModelProbabilitiesOfNgrams [
 	self assert: (model probabilityOfNgram: ngram5) equals: (1 + k) / (1 + (k * vocab size)) asFloat.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testTrainedModelSelfProbabilityOfText [
 	| model text x1 x2 x3 |
 	model := AINgramModel order: 2 withSmoothing: smoothing.
@@ -99,7 +100,7 @@ AINgramModelWithAddKSmoothingTest >> testTrainedModelSelfProbabilityOfText [
 		closeTo: x1 ** 3 * (x2 ** 2) * x3 asFloat.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelWithAddKSmoothingTest >> testTrainedUnigramModelIsProbabilityDistribution [
 	| text vocab model ngram sumOfProbabilities |
 	text := 'Lorem ipsum dolor sit amet'.

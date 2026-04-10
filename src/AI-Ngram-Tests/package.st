@@ -1,1 +1,1 @@
-Package { #name : #'AI-Ngram-Tests' }
+Package { #name : 'AI-Ngram-Tests' }

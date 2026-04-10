@@ -1,10 +1,22 @@
 Class {
-	#name : #AINgramModelTest,
-	#superclass : #TestCase,
-	#category : #'AI-NgramModel-Tests'
+	#name : 'AINgramModelTest',
+	#superclass : 'TestCase',
+	#category : 'AI-NgramModel-Tests',
+	#package : 'AI-NgramModel-Tests'
 }
 
-{ #category : #tests }
+{ #category : 'tests' }
+AINgramModelTest >> testCountOfUniqueNgramsEndingWith [
+
+	| model tokens |
+	model := AINgramModel order: 2.
+	tokens := #( #( lorem ipsum dolor sit amet )
+	             #( lorem ipsum sit ) #( lorem dolor amet ) ).
+	model trainOn: tokens.
+	self assert: (model countOfUniqueNgramsEndingWith: 'dolor') equals: 2
+]
+
+{ #category : 'tests' }
 AINgramModelTest >> testEmptyModelAssignsZeroCountToNgramOfRightOrder [
 	| model ngram |
 	model := AINgramModel order: 2.
@@ -12,14 +24,14 @@ AINgramModelTest >> testEmptyModelAssignsZeroCountToNgramOfRightOrder [
 	self assert: (model countOfNgram: ngram) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEmptyModelHasTotalNgramCount0 [
 	| model |
 	model := AINgramModel order: 2.
 	self assert: model totalNgramCountInText equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEmptyModelHasVocabularyOfSize1 [
 	| model |
 	model := AINgramModel order: 2.
@@ -27,14 +39,14 @@ AINgramModelTest >> testEmptyModelHasVocabularyOfSize1 [
 	self assert: (model vocabulary includes: String new defaultNgramPadding).
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEmptyModelOfOrder2HasOrder2 [
 	| model |
 	model := AINgramModel order: 2.
 	self assert: model order equals: 2.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEntireTrainedModelCounts [
 	| model tokens |
 	model := AINgramModel order: 2.
@@ -48,7 +60,7 @@ AINgramModelTest >> testEntireTrainedModelCounts [
 	self assert: (model countOfNgram: #(dolor sit) asNgram) equals: 1.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEntireTrainedModelCountsIfNgramsNotKnown [
 	| model tokens |
 	model := AINgramModel order: 2.
@@ -62,7 +74,7 @@ AINgramModelTest >> testEntireTrainedModelCountsIfNgramsNotKnown [
 	self assert: (model countOfNgram: #(hello world) asNgram) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEntireTrainedModelProbabilities [
 	| model tokens |
 	model := AINgramModel order: 2.
@@ -77,7 +89,7 @@ AINgramModelTest >> testEntireTrainedModelProbabilities [
 	self assert: (model probabilityOfNgram: #(dolor sit) asNgram) equals: (1/2 asFloat).
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testEntireTrainedModelProbabilitiesIfNgramsNotKnown [
 	| model tokens |
 	model := AINgramModel order: 2.
@@ -91,7 +103,7 @@ AINgramModelTest >> testEntireTrainedModelProbabilitiesIfNgramsNotKnown [
 	self assert: (model probabilityOfNgram: #(hello world) asNgram) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testMinCountThreshold [
 	| model text ngram1 ngram2 ngram3 ngram4 ngram5 |
 	model := AINgramModel order: 2.
@@ -113,7 +125,20 @@ AINgramModelTest >> testMinCountThreshold [
 	self assert: (model countOfNgram: ngram5) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
+AINgramModelTest >> testMostLikelyContinuation [
+
+	| model tokens |
+	model := AINgramModel order: 2.
+	tokens := #( #( lorem ipsum dolor sit amet )
+	             #( lorem ipsum sit ) #( lorem dolor amet ) ).
+	model trainOn: tokens.
+	self
+		assert: (model mostLikelyContinuation: 'lorem' asNgram)
+		equals: 'ipsum'
+]
+
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedBigramModelIsProbabilityDistribution [
 	| text vocab model ngram sumOfProbabilities |
 	text := 'Lorem ipsum dolor sit amet'.
@@ -130,7 +155,7 @@ AINgramModelTest >> testTrainedBigramModelIsProbabilityDistribution [
 		self assert: sumOfProbabilities equals: 1 ].
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelCounts [
 	| model text ngram1 ngram2 ngram3 ngram4 ngram5 |
 	model := AINgramModel order: 2.
@@ -151,7 +176,7 @@ AINgramModelTest >> testTrainedModelCounts [
 	self assert: (model countOfNgram: ngram5) equals: 1.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelLogProbabilityOfText [
 	| model text |
 	model := AINgramModel order: 2.
@@ -170,7 +195,7 @@ AINgramModelTest >> testTrainedModelLogProbabilityOfText [
 		closeTo: (1 log + 1 log + (2/3) log + (2/3) log + (1/3) log + 1 log) asFloat.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelProbabilitiesOfNgrams [
 	| model text ngram1 ngram2 ngram3 ngram4 ngram5 |
 	model := AINgramModel order: 2.
@@ -191,7 +216,7 @@ AINgramModelTest >> testTrainedModelProbabilitiesOfNgrams [
 	self assert: (model probabilityOfNgram: ngram5) equals: 1.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelProbabilityOfUnknownNgramWithKnownHistoryIs0 [
 	| model text ngram |
 	model := AINgramModel order: 2.
@@ -204,7 +229,7 @@ AINgramModelTest >> testTrainedModelProbabilityOfUnknownNgramWithKnownHistoryIs0
 	self assert: (model probabilityOfNgram: ngram) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelProbabilityOfUnknownNgramWithUnknownHistoryIs0 [
 	| model text ngram |
 	model := AINgramModel order: 2.
@@ -217,7 +242,7 @@ AINgramModelTest >> testTrainedModelProbabilityOfUnknownNgramWithUnknownHistoryI
 	self assert: (model probabilityOfNgram: ngram) equals: 0.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelSelfProbabilityOfText [
 	| model text |
 	model := AINgramModel order: 2.
@@ -236,7 +261,7 @@ AINgramModelTest >> testTrainedModelSelfProbabilityOfText [
 		closeTo: (1 * 1 * 2/3 * 2/3 * 1/3 * 1) asFloat.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelSelfProbabilityOfUniformTextIs1 [
 	| model text |
 	model := AINgramModel order: 2.
@@ -247,7 +272,7 @@ AINgramModelTest >> testTrainedModelSelfProbabilityOfUniformTextIs1 [
 	self assert: (model probabilityOfText: text) equals: 1.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedModelVocabulary [
 	| model text words |
 	model := AINgramModel order: 2.
@@ -260,7 +285,7 @@ AINgramModelTest >> testTrainedModelVocabulary [
 	self assert: model vocabulary equals: words.
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 AINgramModelTest >> testTrainedUnigramModelIsProbabilityDistribution [
 	| text vocab model ngram sumOfProbabilities |
 	text := 'Lorem ipsum dolor sit amet'.
